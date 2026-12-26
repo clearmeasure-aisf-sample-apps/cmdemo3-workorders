@@ -11,6 +11,7 @@ on:
 env:
   MAJOR_VERSION: 2
   MINOR_VERSION: 4
+  VSTEST_DISABLE_ARTIFACTS_DIRECTORY_VERIFICATION: "1"
 
 jobs:
   # Docs-only skip (Scorecard semantics):
