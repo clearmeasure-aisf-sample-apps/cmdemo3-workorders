@@ -427,7 +427,7 @@ jobs:
         # Hard gate (#8846): failThreshold 0 + committed baseline (qodana.sarif.json).
         # Unchanged baselined findings do not fail; new/absent problems do.
         with:
-          args: --linter,jetbrains/qodana-cdnet:2025.2,--solution,src/ChurchBulletin.sln,--baseline,qodana.sarif.json,--fail-threshold,0
+          args: --linter,jetbrains/qodana-cdnet:2025.2-eap,--solution,src/ChurchBulletin.sln,--baseline,qodana.sarif.json,--fail-threshold,0
           results-dir: ${{ runner.temp }}/qodana/results
           upload-result: true
           artifact-name: qodana-report

@@ -1,5 +1,5 @@
 version: "1.0"
-linter: jetbrains/qodana-cdnet:2025.2
+linter: jetbrains/qodana-cdnet:2025.2-eap
 dotnet:
   solution: src/ChurchBulletin.sln
 # Phase 5 (#8846): fail on new/absent problems vs committed baseline.
