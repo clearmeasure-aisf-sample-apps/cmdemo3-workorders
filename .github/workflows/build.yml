@@ -143,7 +143,8 @@ jobs:
           mkdir -p "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
           curl -fsSL https://api.nuget.org/v3-flatcontainer/crap4dotnet/0.1.1/crap4dotnet.0.1.1.nupkg -o /tmp/crap4dotnet.nupkg
           unzip -qo /tmp/crap4dotnet.nupkg -d "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
-          { echo           chmod +x "$HOME/.dotnet/tools/dotnet-crap"
+          { echo '#!/usr/bin/env bash'; echo 'exec env DOTNET_ROLL_FORWARD=LatestMajor dotnet "$HOME/.dotnet/tools/.crap4dotnet-0.1.1/tools/net8.0/any/dotnet-crap.dll" "$@"'; } > "$HOME/.dotnet/tools/dotnet-crap"
+          chmod +x "$HOME/.dotnet/tools/dotnet-crap"
 
       - name: Run CI Build
         shell: pwsh
@@ -296,7 +297,8 @@ jobs:
           mkdir -p "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
           curl -fsSL https://api.nuget.org/v3-flatcontainer/crap4dotnet/0.1.1/crap4dotnet.0.1.1.nupkg -o /tmp/crap4dotnet.nupkg
           unzip -qo /tmp/crap4dotnet.nupkg -d "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
-          { echo           chmod +x "$HOME/.dotnet/tools/dotnet-crap"
+          { echo '#!/usr/bin/env bash'; echo 'exec env DOTNET_ROLL_FORWARD=LatestMajor dotnet "$HOME/.dotnet/tools/.crap4dotnet-0.1.1/tools/net8.0/any/dotnet-crap.dll" "$@"'; } > "$HOME/.dotnet/tools/dotnet-crap"
+          chmod +x "$HOME/.dotnet/tools/dotnet-crap"
 
       - name: Set Version
         run: |
@@ -315,7 +317,8 @@ jobs:
           mkdir -p "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
           curl -fsSL https://api.nuget.org/v3-flatcontainer/crap4dotnet/0.1.1/crap4dotnet.0.1.1.nupkg -o /tmp/crap4dotnet.nupkg
           unzip -qo /tmp/crap4dotnet.nupkg -d "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
-          { echo           chmod +x "$HOME/.dotnet/tools/dotnet-crap"
+          { echo '#!/usr/bin/env bash'; echo 'exec env DOTNET_ROLL_FORWARD=LatestMajor dotnet "$HOME/.dotnet/tools/.crap4dotnet-0.1.1/tools/net8.0/any/dotnet-crap.dll" "$@"'; } > "$HOME/.dotnet/tools/dotnet-crap"
+          chmod +x "$HOME/.dotnet/tools/dotnet-crap"
 
       - name: Run Private Build (SQLite)
         shell: pwsh
@@ -385,7 +388,8 @@ jobs:
           mkdir -p "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
           curl -fsSL https://api.nuget.org/v3-flatcontainer/crap4dotnet/0.1.1/crap4dotnet.0.1.1.nupkg -o /tmp/crap4dotnet.nupkg
           unzip -qo /tmp/crap4dotnet.nupkg -d "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
-          { echo           chmod +x "$HOME/.dotnet/tools/dotnet-crap"
+          { echo '#!/usr/bin/env bash'; echo 'exec env DOTNET_ROLL_FORWARD=LatestMajor dotnet "$HOME/.dotnet/tools/.crap4dotnet-0.1.1/tools/net8.0/any/dotnet-crap.dll" "$@"'; } > "$HOME/.dotnet/tools/dotnet-crap"
+          chmod +x "$HOME/.dotnet/tools/dotnet-crap"
 
       - name: Set Version
         run: |
@@ -404,7 +408,8 @@ jobs:
           mkdir -p "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
           curl -fsSL https://api.nuget.org/v3-flatcontainer/crap4dotnet/0.1.1/crap4dotnet.0.1.1.nupkg -o /tmp/crap4dotnet.nupkg
           unzip -qo /tmp/crap4dotnet.nupkg -d "$HOME/.dotnet/tools/.crap4dotnet-0.1.1"
-          { echo           chmod +x "$HOME/.dotnet/tools/dotnet-crap"
+          { echo '#!/usr/bin/env bash'; echo 'exec env DOTNET_ROLL_FORWARD=LatestMajor dotnet "$HOME/.dotnet/tools/.crap4dotnet-0.1.1/tools/net8.0/any/dotnet-crap.dll" "$@"'; } > "$HOME/.dotnet/tools/dotnet-crap"
+          chmod +x "$HOME/.dotnet/tools/dotnet-crap"
 
       - name: Run Private Build (ARM SQLite)
         shell: pwsh
