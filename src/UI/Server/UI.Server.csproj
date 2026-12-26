@@ -22,7 +22,7 @@
 		<PackageReference Include="Google.Protobuf" Version="3.27.0" />
 		<PackageReference Include="Grpc.AspNetCore" Version="2.70.0" />
 		<PackageReference Include="Lamar.Microsoft.DependencyInjection" Version="15.0.1" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.16" />
 		<PackageReference Include="ModelContextProtocol" Version="1.0.0" />
 		<PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.0.0" />
 		<PackageReference Include="NServiceBus.Extensions.Hosting" Version="3.0.1" />
