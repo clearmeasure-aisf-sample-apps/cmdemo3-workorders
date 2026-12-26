@@ -274,6 +274,18 @@ jobs:
           version="${{ env.MAJOR_VERSION }}.${{ env.MINOR_VERSION }}.${{ github.run_number }}"
           echo "BUILD_BUILDNUMBER=$version" >> $GITHUB_ENV
 
+      - name: Install dotnet-script 2.0.0
+        run: |
+          mkdir -p "$HOME/.dotnet/tools/.dotnet-script-2.0.0"
+          curl -fsSL https://api.nuget.org/v3-flatcontainer/dotnet-script/2.0.0/dotnet-script.2.0.0.nupkg -o /tmp/dotnet-script.nupkg
+          unzip -qo /tmp/dotnet-script.nupkg -d "$HOME/.dotnet/tools/.dotnet-script-2.0.0"
+          printf '#!/usr/bin/env bash
+exec dotnet "$HOME/.dotnet/tools/.dotnet-script-2.0.0/tools/net10.0/any/dotnet-script.dll" "$@"
+' > "$HOME/.dotnet/tools/dotnet-script"
+          chmod +x "$HOME/.dotnet/tools/dotnet-script"
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          "$HOME/.dotnet/tools/dotnet-script" --version
+
       - name: Run Private Build (SQLite)
         shell: pwsh
         env:
@@ -423,11 +435,11 @@ jobs:
           fetch-depth: 0
 
       - name: Qodana Scan
-        uses: JetBrains/qodana-action@v2025.2
+        uses: JetBrains/qodana-action@v2026.3
         # Hard gate (#8846): failThreshold 0 + committed baseline (qodana.sarif.json).
         # Unchanged baselined findings do not fail; new/absent problems do.
         with:
-          args: --linter,jetbrains/qodana-cdnet:2025.2-eap,--solution,src/ChurchBulletin.sln,--baseline,qodana.sarif.json,--fail-threshold,0
+          args: --linter,jetbrains/qodana-cdnet:latest,--solution,src/ChurchBulletin.sln,--baseline,qodana.sarif.json,--fail-threshold,0
           results-dir: ${{ runner.temp }}/qodana/results
           upload-result: true
           artifact-name: qodana-report

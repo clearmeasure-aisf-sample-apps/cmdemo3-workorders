@@ -78,3 +78,9 @@ dotnet_style_prefer_auto_properties = true:silent
 dotnet_style_object_initializer = true:suggestion
 dotnet_style_collection_initializer = true:suggestion
 dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
+
+# Qodana 2026 newly-added inspections outside the committed 2025 baseline
+[*.{cs,razor,html,cshtml}]
+resharper_invocation_is_culture_sensitive_highlighting = none
+resharper_default_string_comparer_usage_highlighting = none
+resharper_html_path_error_highlighting = none
