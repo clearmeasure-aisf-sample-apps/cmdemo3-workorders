@@ -13,3 +13,7 @@ See the [README quick-start](README.md) for setup steps, then confirm each item 
 - [ ] PR is scoped to a single work item
 - [ ] PR title includes the work item number (e.g. `#1234 — description`)
 - [ ] No secrets or local settings (e.g. `appsettings.*.json` overrides) are committed
+
+## Commit authorship
+
+Copyright law requires a human author, so commit authorship records the person who made the commit. Install the hooks with `pre-commit install`.
