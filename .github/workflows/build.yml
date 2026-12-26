@@ -25,7 +25,7 @@ jobs:
   #   remain code=true.
   changes:
     name: Detect code changes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       code: ${{ steps.detect.outputs.code }}
     steps:
@@ -93,7 +93,7 @@ jobs:
     name: Integration Build (SQL container)
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       # Cancelled when new commits arrive on the same non-master branch/PR; on master,
       # cancel-in-progress is disabled below so builds queue instead of being dropped.
@@ -246,7 +246,7 @@ jobs:
     name: Integration Build (SQLite)
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       group: build-sqlite-${{ github.ref }}-${{ github.sha }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
@@ -368,7 +368,7 @@ jobs:
     name: Code Analysis
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       group: code-analysis-${{ github.ref }}-${{ github.sha }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
@@ -408,7 +408,7 @@ jobs:
     name: Qodana (Community .NET)
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       group: qodana-${{ github.ref }}-${{ github.sha }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
@@ -427,7 +427,7 @@ jobs:
         # Hard gate (#8846): failThreshold 0 + committed baseline (qodana.sarif.json).
         # Unchanged baselined findings do not fail; new/absent problems do.
         with:
-          args: --linter,jetbrains/qodana-cdnet:latest,--solution,src/ChurchBulletin.sln,--baseline,qodana.sarif.json,--fail-threshold,0
+          args: --linter,jetbrains/qodana-cdnet:2025.2,--solution,src/ChurchBulletin.sln,--baseline,qodana.sarif.json,--fail-threshold,0
           results-dir: ${{ runner.temp }}/qodana/results
           upload-result: true
           artifact-name: qodana-report
@@ -503,7 +503,7 @@ jobs:
     name: Publish to GitHub Packages
     needs: [changes, build-linux]
     if: success() && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
@@ -537,7 +537,7 @@ jobs:
     name: Security Scan
     needs: changes
     if: false && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       group: security-scan-${{ github.ref }}-${{ github.sha }}
       cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
@@ -638,7 +638,7 @@ jobs:
     name: Acceptance Tests
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
       group: acceptance-tests-${{ github.ref }}-${{ github.sha }}
@@ -787,7 +787,7 @@ jobs:
       - acceptance-tests
       - acceptance-tests-arm
     if: always() && !cancelled()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Evaluate gated jobs
         env:
